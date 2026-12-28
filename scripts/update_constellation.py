@@ -1,5 +1,5 @@
 """Build the profile's SVG dashboard using GitHub's public contribution data."""
-import argparse, datetime as dt, json, os, math, random
+import argparse, base64, datetime as dt, json, os, math, random
 from pathlib import Path
 from urllib.request import Request, urlopen
 from collections import Counter
@@ -28,6 +28,15 @@ def fetch():
  with urlopen(req,timeout=45) as r: result=json.load(r)
  if result.get('errors'):raise RuntimeError(result['errors'])
  return result['data']['user']
+
+def animate(svg):
+ """Add the explorer, a radar sweep and pulsing columns to the finished dashboard."""
+ astro=base64.b64encode((Path(__file__).parent/'astronaut.webp').read_bytes()).decode()
+ css='<style>.dr{stroke-dasharray:100;animation:d 9s ease-in-out infinite}@keyframes d{0%{stroke-dashoffset:100}35%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}.sw{animation:s 7s linear infinite}@keyframes s{from{transform:translateX(-140px)}to{transform:translateX(1000px)}}@media(prefers-reduced-motion:reduce){.dr,.sw{animation:none}.sw{display:none}}</style><linearGradient id="sweep"><stop stop-color="#80eaff" stop-opacity="0"/><stop offset="1" stop-color="#80eaff" stop-opacity=".22"/></linearGradient><clipPath id="card"><rect x="2" y="2" width="996" height="702" rx="15"/></clipPath>'
+ svg=svg.replace('</defs>',css+'</defs>',1)
+ svg=svg.replace('fill="none" stroke="url(#line)" stroke-width="2.5"','class="dr" pathLength="100" fill="none" stroke="url(#line)" stroke-width="2.5"',1)
+ extra='<g clip-path="url(#card)"><rect class="sw" y="490" width="140" height="176" fill="url(#sweep)"/></g><g><image x="-70" y="-70" width="140" height="140" href="data:image/webp;base64,'+astro+'"/><animateMotion path="M330 516C420 500 520 534 620 512S420 532 330 516" dur="18s" repeatCount="indefinite"/></g>'
+ return svg.replace('</g></svg>',extra+'</g></svg>')
 
 def make(data=None):
  pending=data is None
@@ -100,4 +109,4 @@ def make(data=None):
 
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--placeholder',action='store_true');a=p.parse_args()
- OUTPUT.write_text(make(None if a.placeholder else fetch()),encoding='utf-8')
+ OUTPUT.write_text(animate(make(None if a.placeholder else fetch())),encoding='utf-8')
