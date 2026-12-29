@@ -49,26 +49,22 @@ def animate(svg):
  extra='<g clip-path="url(#card)"><rect class="sw" y="490" width="140" height="176" fill="url(#sweep)"/></g><g><image x="-70" y="-70" width="140" height="140" href="data:image/webp;base64,'+astro+'"/><animateMotion path="M330 516C420 500 520 534 620 512S420 532 330 516" dur="18s" repeatCount="indefinite"/></g>'
  return svg.replace('</g></svg>',extra+'</g></svg>')
 
-def vn(date,year=False):
- y,m,d=date.split('-')
- return f'{d}/{m}/{y}' if year else f'{d}/{m}'
-
 def make(data=None):
  pending=data is None
  cont={} if pending else data['contributionsCollection']
  repos=[] if pending else data['repositories']['nodes']
  weeks=cont.get('contributionCalendar',{}).get('weeks',[])
  days=sorted([d for w in weeks for d in w['contributionDays']],key=lambda d:d['date'])
- metrics=[('Sao nhận được',sum(r['stargazerCount'] for r in repos),'#ff8a3d'),('Commit',cont.get('totalCommitContributions',0),'#ffb27a'),('Pull request',cont.get('totalPullRequestContributions',0),'#8fdcff'),('Issue',cont.get('totalIssueContributions',0),'#a9c4ff'),('Đóng góp',cont.get('contributionCalendar',{}).get('totalContributions',0),'#c9b0ff')]
- b=['''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="706" viewBox="0 0 1000 706" role="img"><title>Hoạt động GitHub của Nguyễn Thiện Hiếu</title>
+ metrics=[('Stars earned',sum(r['stargazerCount'] for r in repos),'#ff8a3d'),('Commits',cont.get('totalCommitContributions',0),'#ffb27a'),('Pull requests',cont.get('totalPullRequestContributions',0),'#8fdcff'),('Issues',cont.get('totalIssueContributions',0),'#a9c4ff'),('Contributions',cont.get('contributionCalendar',{}).get('totalContributions',0),'#c9b0ff')]
+ b=['''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="706" viewBox="0 0 1000 706" role="img"><title>GitHub activity dashboard and 3D constellation</title>
  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#06050b"/><stop offset=".55" stop-color="#120b1a"/><stop offset="1" stop-color="#0a0814"/></linearGradient><linearGradient id="line"><stop stop-color="#ff8a3d"/><stop offset=".55" stop-color="#ffb27a"/><stop offset="1" stop-color="#ffe2b4"/></linearGradient><linearGradient id="area" x2="0" y2="1"><stop stop-color="#ff8a3d" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a3d" stop-opacity=".015"/></linearGradient></defs>
  <rect x="1" y="1" width="998" height="704" rx="16" fill="url(#bg)" stroke="#f6efe6" stroke-opacity=".2"/><g font-family="BVN,Verdana,Arial,sans-serif">
- <text x="29" y="40" class="h" font-size="27" fill="#f6efe6">Tín hiệu mình gửi về</text><text x="29" y="65" font-size="15" fill="#c9c0c4">Hoạt động công khai trên GitHub, 365 ngày gần nhất</text>''']
- b.append(f'<text x="970" y="42" text-anchor="end" font-size="14" fill="#c9c0c4">{"Đang chờ tín hiệu đầu tiên" if pending else "Cập nhật "+(vn(days[-1]["date"],True) if days else "")}</text>')
+ <text x="29" y="40" class="h" font-size="27" fill="#f6efe6">Orbital telemetry</text><text x="29" y="65" font-size="15" fill="#c9c0c4">Public GitHub activity over the last 365 days</text>''']
+ b.append(f'<text x="970" y="42" text-anchor="end" font-size="14" fill="#c9c0c4">{"Awaiting first sync" if pending else "Synced "+(escape(days[-1]["date"]) if days else "")}</text>')
  for i,(name,v,color) in enumerate(metrics):
   x=29+i*192
-  b.append(f'<text x="{x}" y="116" class="h" font-size="34" fill="{color}">{"—" if pending else format(v,",").replace(",",".")}</text><text x="{x}" y="141" font-size="15" fill="#c9c0c4">{name}</text>')
- b.append('<path d="M29 163H971" stroke="#f6efe6" stroke-opacity=".2"/><text x="29" y="188" class="h" font-size="17" fill="#f6efe6">Ngôn ngữ</text>')
+  b.append(f'<text x="{x}" y="116" class="h" font-size="34" fill="{color}">{"—" if pending else format(v,",")}</text><text x="{x}" y="141" font-size="15" fill="#c9c0c4">{name}</text>')
+ b.append('<path d="M29 163H971" stroke="#f6efe6" stroke-opacity=".2"/><text x="29" y="188" class="h" font-size="17" fill="#f6efe6">Language distribution</text>')
  lang=Counter(); colors={}
  for repo in repos:
   if repo.get('isFork'):continue
@@ -79,14 +75,14 @@ def make(data=None):
  if total:
   shown=lang.most_common(5)
   rest=total-sum(v for _,v in shown)
-  if rest:shown.append(('Khác',rest));colors['Khác']='#7c7a99'
+  if rest:shown.append(('Other',rest));colors['Other']='#7c7a99'
   x=29
   for i,(n,v) in enumerate(shown):
    w=942*v/total;c=escape(colors.get(n,'#7c7a99'));b.append(f'<rect x="{x:.2f}" y="205" width="{w:.2f}" height="13" fill="{c}"/>');x+=w
    xx=29+(i%3)*314; yy=241+(i//3)*23
-   b.append(f'<circle cx="{xx+5}" cy="{yy-4}" r="4" fill="{c}"/><text x="{xx+17}" y="{yy}" font-size="14.5" fill="#f6efe6">{escape(n)} {format(v/total*100,".1f").replace(".",",")}%</text>')
- else:b.append('<text x="29" y="243" font-size="12" fill="#c9c0c4">Chưa có dữ liệu ngôn ngữ.</text>')
- b.append('<text x="29" y="299" class="h" font-size="17" fill="#f6efe6">30 ngày gần nhất</text>')
+   b.append(f'<circle cx="{xx+5}" cy="{yy-4}" r="4" fill="{c}"/><text x="{xx+17}" y="{yy}" font-size="14.5" fill="#f6efe6">{escape(n)} {format(v/total*100,".1f")}%</text>')
+ else:b.append('<text x="29" y="243" font-size="12" fill="#c9c0c4">No language data yet.</text>')
+ b.append('<text x="29" y="299" class="h" font-size="17" fill="#f6efe6">Last 30 days</text>')
  x0,y0,W,H=37,414,925,91
  recent=days[-30:]
  for i in range(4):
@@ -98,9 +94,9 @@ def make(data=None):
   b.append(f'<path d="{path} L{coords[-1][0]} {y0} L{x0} {y0} Z" fill="url(#area)"/><path d="{path}" fill="none" stroke="url(#line)" stroke-width="2.5" stroke-linejoin="round"/>')
   # A small satellite tracks the activity trajectory.
   if len(coords)>1:b.append(f'<g><path d="M-9 -4 L0 -7 9 -4 3 0 9 4 0 7 -9 4 -3 0Z" fill="#f6efe6" stroke="#ff8a3d"/><animateMotion path="{path}" dur="13s" repeatCount="indefinite" rotate="auto"/></g>')
-  b.append(f'<text x="{x0}" y="434" font-size="13" fill="#c9c0c4">{vn(recent[0]["date"])}</text><text x="{x0+W}" y="434" text-anchor="end" font-size="13" fill="#c9c0c4">{vn(recent[-1]["date"])}</text>')
- else:b.append('<text x="500" y="371" text-anchor="middle" font-size="14" fill="#c9c0c4">Chạy workflow để tải hoạt động thật.</text>')
- b.append('<path d="M29 455H971" stroke="#f6efe6" stroke-opacity=".2"/><text x="29" y="480" class="h" font-size="17" fill="#f6efe6">Địa hình 365 ngày</text><text x="970" y="480" text-anchor="end" font-size="14" fill="#c9c0c4">Càng cao, ngày đó càng nhiều đóng góp</text>')
+  b.append(f'<text x="{x0}" y="434" font-size="13" fill="#c9c0c4">{recent[0]["date"][5:]}</text><text x="{x0+W}" y="434" text-anchor="end" font-size="13" fill="#c9c0c4">{recent[-1]["date"][5:]}</text>')
+ else:b.append('<text x="500" y="371" text-anchor="middle" font-size="14" fill="#c9c0c4">Run the workflow to load your actual activity.</text>')
+ b.append('<path d="M29 455H971" stroke="#f6efe6" stroke-opacity=".2"/><text x="29" y="480" class="h" font-size="17" fill="#f6efe6">365-day stellar terrain</text><text x="970" y="480" text-anchor="end" font-size="14" fill="#c9c0c4">Height = contribution count</text>')
  # Isometric terrain. Actual days are drawn back to front, never invented.
  lookup={(i,d['weekday']):d for i,w in enumerate(weeks) for d in w['contributionDays']}
  ncols=max(53,len(weeks));mx=max([d['contributionCount'] for d in days]+[1])
@@ -117,9 +113,9 @@ def make(data=None):
    c=palette[lvl]
    if h:
     b.append(f'<path d="M{x-7:.1f} {top:.1f} L{x:.1f} {top+4:.1f} V{y+4:.1f} L{x-7:.1f} {y:.1f}Z" fill="#5a1a1e"/><path d="M{x:.1f} {top+4:.1f} L{x+7:.1f} {top:.1f} V{y:.1f} L{x:.1f} {y+4:.1f}Z" fill="#a8431f"/>')
-   b.append(f'<path d="M{x:.1f} {top-4:.1f} L{x+7:.1f} {top:.1f} {x:.1f} {top+4:.1f} {x-7:.1f} {top:.1f}Z" fill="{c}" stroke="#06050b" stroke-width=".4"><title>{escape(day["date"]+": "+str(n)+" đóng góp" if day else "Chưa có dữ liệu")}</title></path>')
+   b.append(f'<path d="M{x:.1f} {top-4:.1f} L{x+7:.1f} {top:.1f} {x:.1f} {top+4:.1f} {x-7:.1f} {top:.1f}Z" fill="{c}" stroke="#06050b" stroke-width=".4"><title>{escape(day["date"]+": "+str(n)+" contributions" if day else "Awaiting sync")}</title></path>')
  for i in range(5): b.append(f'<rect x="{760+i*27}" y="674" width="17" height="9" rx="3" fill="{palette[i]}"/>')
- b.append('<text x="750" y="682" text-anchor="end" font-size="13" fill="#c9c0c4">Ít</text><text x="900" y="682" font-size="13" fill="#c9c0c4">Nhiều</text></g></svg>')
+ b.append('<text x="750" y="682" text-anchor="end" font-size="13" fill="#c9c0c4">Less</text><text x="900" y="682" font-size="13" fill="#c9c0c4">More</text></g></svg>')
  return ''.join(b)
 
 if __name__=='__main__':

@@ -1,8 +1,0 @@
-{
-  "name": "fall-studio",
-  "private": true,
-  "type": "module",
-  "description": "Renders the README's scenes with the portfolio site's own shaders, words and characters",
-  "scripts": { "render": "node render.mjs", "preview": "node render.mjs --preview" },
-  "dependencies": { "puppeteer-core": "*", "sharp": "*" }
-}
