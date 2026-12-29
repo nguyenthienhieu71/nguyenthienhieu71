@@ -18,6 +18,8 @@ window.act = (g, pose, x, y, size, turn, { t, col, side = [.25, .4, .75], dir, p
   const { e, d } = dolls[pose]; d.draw(t * L, { col, side, dir, pow }, 1);
   const k = size / .92, o = size * .5 / .92; g.save(); g.translate(x, y); g.rotate(turn); g.imageSmoothingQuality = 'high'; g.drawImage(e.querySelector('canvas'), -o + (.5 - anchor[0]) * size, -o + (.5 - anchor[1]) * size, k, k); g.restore();
 };
+window.SPRITES = {};
+for (const p of ['reach', 'hammer']) { const i = new Image(); i.src = `sprites/${p}.webp`; await i.decode(); SPRITES[p] = i; }
 const code = await (await fetch('overlays.js')).text(); (0, eval)(code);
 /* ---------- scenes the site already has ---------- */
 const bang = (f) => (f < .16 ? f / .16 * .17 : f < .32 ? .17 + .40 * (f - .16) / .16 : .57 + .30 * clamp((f - .32) / .62));

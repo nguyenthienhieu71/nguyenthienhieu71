@@ -86,9 +86,13 @@ over('neutron',(c,w,h,T)=>act(c,'brace',w-112,h-128+7*S_(T),180,.06*S_(T,1,.2),{
 over('supernova',(c,w,h,T)=>act(c,'brace',w-112,h-128+5*S_(T,2),180,.05*S_(T,1,.2),{t:T,col:HOT,dir:[-1,-.4],pow:1.1}));
 over('nebula',(c,w,h,T)=>act(c,'wonder',w*.70,h*.45+9*S_(T),210,.05*S_(T,1,.2),{t:T,col:[1,.62,.36],side:[.5,.25,.5],dir:[-.6,-1]}));
 over('asteroids',(c,w,h,T)=>act(c,'dive',372+16*S_(T),150+12*S_(T,1,.3),240,.35+.06*S_(T,1,.1),{t:T,col:HOT,side:[.35,.3,.4],dir:[-.7,-.7]}));
-over('atlas',(c,w,h,T)=>act(c,'brace',1110,176+6*S_(T),220,.04*S_(T,1,.2),{t:T,col:[1,.62,.3],side:[.2,.35,.7],dir:[-1,0]}));
-over('network',(c,w,h,T)=>act(c,'brace',1110,176+6*S_(T),220,.04*S_(T,1,.2),{t:T,col:COLD,side:[.3,.3,.7],dir:[-1,0]}));
-over('forge',(c,w,h,T)=>act(c,'brace',1110,176+6*S_(T),220,.04*S_(T,1,.2),{t:T,col:HOT,side:[.2,.35,.7],dir:[-1,0]}));
+// in the projects he has work to do: point the way, touch a node, forge a world
+const ease=u=>{u=clamp(u);return u*u*(3-2*u);},drift=(T,arm)=>[arm*S_(T,2),.11*S_(T,1,.1)];
+over('atlas',(c,w,h,T)=>explorer(c,'reach',1100,172+6*S_(T),212,.03*S_(T),{flip:true,bend:drift(T,.14),rim:'255,170,95',from:[-.95,-.2]}));
+over('network',(c,w,h,T)=>{const p=explorer(c,'reach',1100,172+7*S_(T),212,-.04+.04*S_(T,1,.3),{flip:true,bend:drift(T,.18),rim:'143,220,255',from:[-.95,-.2]});
+ for(let i=0;i<3;i++){const u=fr(T*3+i/3);c.strokeStyle=`rgba(143,220,255,${((1-u)*.8).toFixed(3)})`;c.lineWidth=2;c.beginPath();c.arc(p[0]-4,p[1],6+u*32,0,TAU);c.stroke();}glow(c,p[0]-4,p[1],20,'160,225,255',.8);});
+over('forge',(c,w,h,T)=>{const u=fr(T*6),up=u<.62?ease(u/.62):1-Math.pow((u-.62)/.38,2);explorer(c,'hammer',1070,150,226,.05*up,{bend:[-.32+.85*up],rim:'255,165,90',from:[-.9,-.4]});const X=962,Y=186,v=fr(T*6+.02);
+ if(v<.5){const q=v/.5;glow(c,X,Y,72*(1-q)+8,'255,190,110',1-q);for(let i=0;i<20;i++){const b=rnd(i+3)*TAU,d=q*(30+60*rnd(i+8));glow(c,X+Math.cos(b)*d,Y+Math.sin(b)*d*.8+q*q*30,6,i%2?'255,150,60':'255,220,160',1-q);}}});
 Overlays.tesseract=(c,w,h,T)=>{shade(c,120,720,h,.85);act(c,'dive',w*.70+8*S_(T,1,.2),h*.47+9*S_(T),350,.07*S_(T),{t:T,col:[1,.6,.28],side:[.4,.2,.25],dir:[.8,-.6]});
  text(c,'The tesseract',44,h-98,44,INK,{title:true});text(c,'Every line of code is a message',44,h-59,23,INK);text(c,'to someone further down the timeline.',44,h-29,23,INK);};
 over('horizon',(c,w,h,T)=>act(c,'wonder',250,h*.60+4*S_(T),190,.04*S_(T,1,.2),{t:T,col:[1,.62,.36],dir:[1,.1]}));
