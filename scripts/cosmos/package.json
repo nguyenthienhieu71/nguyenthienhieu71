@@ -1,8 +1,0 @@
-{
-  "name": "cosmos-studio",
-  "private": true,
-  "type": "module",
-  "description": "Renders the README's animated space scenes with WebGL in Chrome",
-  "scripts": { "render": "node render.mjs", "preview": "node render.mjs --preview" },
-  "dependencies": { "puppeteer-core": "*", "sharp": "*" }
-}
