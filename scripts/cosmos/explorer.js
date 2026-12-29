@@ -1,8 +1,8 @@
 // The two poses that work with their hands (drawn by ink.py): each limb bends around a joint in a warp shader, then gets scene-coloured rim light.
 // Joints are in sprite pixels: p pivot, d limb direction, w half width, l blend length. tip = point reported back (hand / hammer).
 window.POSES={
- reach:{c:[270,330],tip:[600,183],t:0,j:[{p:[376,231],d:[.98,-.18],w:95,l:120},{p:[225,470],d:[-.32,.95],w:330,l:230}]},
- hammer:{c:[370,330],tip:[60,318],t:0,j:[{p:[300,385],d:[-.96,-.27],w:225,l:170}]}};
+ reach:{v:[334,106,54,56],c:[270,330],tip:[600,183],t:0,j:[{p:[376,231],d:[.98,-.18],w:95,l:120},{p:[225,470],d:[-.32,.95],w:330,l:230}]},
+ hammer:{v:[306,106,54,56],c:[370,330],tip:[60,318],t:0,j:[{p:[300,385],d:[-.96,-.27],w:225,l:170}]}};
 (()=>{let gl,cv,pr;const tex={};
 const init=()=>{cv=document.createElement('canvas');gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,premultipliedAlpha:true});pr=gl.createProgram();
  const F=`#version 300 es
@@ -19,10 +19,10 @@ void main(){vec2 p=vec2(gl_FragCoord.x,H-gl_FragCoord.y)/K-O;vec4 c;
  for(const[t,q]of[[gl.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID==1?3:-1,gl_VertexID==2?3:-1),0,1);}'],[gl.FRAGMENT_SHADER,F]]){const o=gl.createShader(t);gl.shaderSource(o,q);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));gl.attachShader(pr,o);}gl.linkProgram(pr);gl.useProgram(pr);};
 const load=n=>{const i=window.SPRITES[n],t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,i);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const w of['S','T'])gl.texParameteri(gl.TEXTURE_2D,gl['TEXTURE_WRAP_'+w],gl.CLAMP_TO_EDGE);return tex[n]={t,w:i.naturalWidth,h:i.naturalHeight};};
 // size is the height a standing figure would have. bend: radians per joint (positive = clockwise on screen before flipping).
-window.explorer=(c,name,x,y,size,rot=0,{flip=false,rim='190,150,255',bend=[],alpha=1,anchor,dim=1.35,from=[-.6,-.8]}={})=>{if(!gl)init();const T=tex[name]||load(name),z=POSES[name],k=size/790,pad=170,W=T.w+2*pad,HH=T.h+2*pad,ss=Math.min(1,k*2),n=[Math.ceil(W*ss),Math.ceil(HH*ss)];const m=flip?-1:1,a=anchor||z.c;
+window.explorer=(c,name,x,y,size,rot=0,{flip=false,rim='190,150,255',bend=[],alpha=1,anchor,dim=1.35,from=[-.6,-.8],see}={})=>{if(!gl)init();const T=tex[name]||load(name),z=POSES[name],k=size/790,pad=170,W=T.w+2*pad,HH=T.h+2*pad,ss=Math.min(1,k*2),n=[Math.ceil(W*ss),Math.ceil(HH*ss)];const m=flip?-1:1,a=anchor||z.c;
  if(cv.width!==n[0]||cv.height!==n[1]){cv.width=n[0];cv.height=n[1];}gl.viewport(0,0,...n);gl.bindTexture(gl.TEXTURE_2D,T.t);const u=q=>gl.getUniformLocation(pr,q),J=[0,1,2,3].map(i=>z.j[i]);
  gl.uniform2f(u('S'),T.w,T.h);gl.uniform2f(u('O'),pad,pad);gl.uniform1f(u('K'),ss);gl.uniform1f(u('H'),n[1]);gl.uniform1fv(u('A'),J.map((_,i)=>bend[i]||0));gl.uniform4fv(u('P'),J.flatMap(j=>j?[...j.p,...j.d]:[0,0,0,0]));gl.uniform4fv(u('Q'),J.flatMap(j=>j?[j.w,j.l,j.g||0,0]:[0,0,0,0]));
  const cr=Math.cos(rot),sr=Math.sin(rot),lx=from[0]*cr+from[1]*sr,ly=-from[0]*sr+from[1]*cr;gl.uniform2f(u('L'),lx*m,ly);gl.uniform3f(u('rim'),...rim.split(',').map(v=>Math.pow(v/255,2.2)*1.7));gl.uniform3f(u('tint'),dim*.93,dim*.9,dim*1.06);gl.drawArrays(gl.TRIANGLES,0,3);
- c.save();c.globalAlpha=alpha;c.translate(x,y);c.rotate(rot);c.scale(m*k,k);c.imageSmoothingQuality='high';c.drawImage(cv,-a[0]-pad,-a[1]-pad,W,HH);c.restore();
+ c.save();c.globalAlpha=alpha;c.translate(x,y);c.rotate(rot);c.scale(m*k,k);c.imageSmoothingQuality='high';c.drawImage(cv,-a[0]-pad,-a[1]-pad,W,HH);if(see)see(c,z.v[0]-a[0],z.v[1]-a[1],z.v[2],z.v[3]);c.restore();
  const j=J[z.t],b=bend[z.t]||0,v=[z.tip[0]-j.p[0],z.tip[1]-j.p[1]],q=[(j.p[0]+v[0]*Math.cos(b)-v[1]*Math.sin(b)-a[0])*k*m,(j.p[1]+v[0]*Math.sin(b)+v[1]*Math.cos(b)-a[1])*k];return[x+q[0]*cr-q[1]*sr,y+q[0]*sr+q[1]*cr];};
 })();

@@ -11,12 +11,14 @@ const clamp = (v) => Math.min(1, Math.max(0, v)), span = (v, a, b) => { v = clam
 const frame = document.querySelector('#frame'), space = document.querySelector('#space'), top = document.querySelector('#over'), c = top.getContext('2d');
 frame.style.width = w + 'px'; frame.style.height = h + 'px'; top.width = w; top.height = h;
 /* ---------- the astronaut, as he moves on the site ---------- */
-const dolls = {};
-for (const p of Object.keys(POSES)) { const e = document.createElement('div'); e.className = 'ph'; e.innerHTML = `<img src="/img/astro-${p}.webp" width="420" height="420">`; document.querySelector('#cast').append(e); await e.firstChild.decode(); dolls[p] = { e, d: puppet(e, POSES[p]) }; }
+const dolls = {}; // the black hole is in his visor only where there is one to see
+
+for (const p of Object.keys(POSES)) { const e = document.createElement('div'); e.className = 'ph'; e.innerHTML = `<img src="/img/astro-${p}.webp" width="420" height="420">`; document.querySelector('#cast').append(e); await e.firstChild.decode(); dolls[p] = { e, d: puppet(e, { ...POSES[p], visor: S === 'blackhole' && POSES[p].visor }) }; }
 // size: the side of the square drawing; dir: where the light is, y down
-window.act = (g, pose, x, y, size, turn, { t, col, side = [.25, .4, .75], dir, pow = .9, anchor = [.5, .5] }) => {
+window.act = (g, pose, x, y, size, turn, { t, col, side = [.25, .4, .75], dir, pow = .9, anchor = [.5, .5], see }) => {
   const { e, d } = dolls[pose]; d.draw(t * L, { col, side, dir, pow }, 1);
-  const k = size / .92, o = size * .5 / .92; g.save(); g.translate(x, y); g.rotate(turn); g.imageSmoothingQuality = 'high'; g.drawImage(e.querySelector('canvas'), -o + (.5 - anchor[0]) * size, -o + (.5 - anchor[1]) * size, k, k); g.restore();
+  const k = size / .92, o = size * .5 / .92; g.save(); g.translate(x, y); g.rotate(turn); g.imageSmoothingQuality = 'high'; g.drawImage(e.querySelector('canvas'), -o + (.5 - anchor[0]) * size, -o + (.5 - anchor[1]) * size, k, k);
+  const v = POSES[pose].visor; if (see && v) see(g, (v[0] - anchor[0]) * size, (v[1] - anchor[1]) * size, v[2] * size, v[3] * size); g.restore();
 };
 window.SPRITES = {};
 for (const p of ['reach', 'hammer']) { const i = new Image(); i.src = `sprites/${p}.webp`; await i.decode(); SPRITES[p] = i; }

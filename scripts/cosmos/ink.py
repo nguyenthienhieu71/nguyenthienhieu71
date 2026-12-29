@@ -36,7 +36,11 @@ for name,plates in PLATES.items():
     c=c*(1-band)+tone[...,None]*np.array([.78,.70,.60])*band                      # the stripes turn into plain straps
     metal=np.clip((rgb-.5)*1.35+.46,0,1);c=c*(1-keep[...,None])+metal*keep[...,None]
     c=c*(1-glass[...,None])+np.clip((rgb-.5)*1.15+.5,0,1)*glass[...,None]
-    line=np.clip((blur(lum,2.6)-blur(lum,.8))*11-.26,0,1)*(1-.6*glass)             # creases and seams
+    # the old picture had the black hole in the visor: wipe it, the scenes put in what he is really looking at
+    H,W=lum.shape;yy,xx=np.mgrid[:H,:W];cx,hx=(336,(340,378)) if name=='reach' else (303,(262,300))
+    hole=blur(((((xx-cx)/58.)**2+((yy-108)/46.)**2<1)&~((yy<82)&(xx>hx[0])&(xx<hx[1])&(lum>.45)&(sat<.25)))*1.,3)[...,None]*glass[...,None]
+    dark=np.array([.045,.05,.075])+np.clip((150-yy)/110,0,1)[...,None]*np.array([.03,.045,.07]);c=c*(1-hole)+dark*hole
+    line=np.clip((blur(lum,2.6)-blur(lum,.8))*11-.26,0,1)*(1-glass)             # creases and seams
     line=np.maximum(line,.85*blur(edge,.6)*(1-glass)*(1-keep));c*=(1-.92*line)[...,None]
     m=Image.fromarray((al*255).astype('uint8'));inner=np.asarray(m.filter(ImageFilter.MinFilter(7)).filter(ImageFilter.GaussianBlur(.8)),float)/255
     c=c*inner[...,None]+np.array([.03,.03,.045])*(1-inner[...,None])               # and the heavy outline

@@ -79,19 +79,22 @@ Overlays.arcade=(c,w,h,T)=>{const sx=250,sy=shipY(T,h);let score=0;
 const S_=(T,k=1,p=0)=>Math.sin(TAU*(T*k+p));
 const over=(name,fn)=>{const base=Overlays[name];Overlays[name]=(c,w,h,T)=>{base&&base(c,w,h,T);fn(c,w,h,T);};};
 const HOT=[1,.5,.2],COLD=[.45,.75,1.05];
+// what he is looking at, small and curved in the glass; draw() works in a circle of radius 1
+const mirror=draw=>(c,x,y,rx,ry)=>{c.save();c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.clip();c.translate(x,y);c.scale(rx,ry);c.globalCompositeOperation='lighter';draw(c);c.restore();};
+const spot=(c,x,y,r,col,a=1)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(.3,`rgba(${col},${a*.75})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);};
 over('blackhole',(c,w,h,T)=>act(c,'fall',668+8*S_(T,1,.2),h*.70+10*S_(T),300,.1*S_(T,1,.1),{t:T,col:HOT,dir:[1,-.7],pow:.95}));
 over('galaxy',(c,w,h,T)=>act(c,'wonder',w-160,h*.60+8*S_(T),230,.05*S_(T,1,.2),{t:T,col:[1,.72,.5],side:[.2,.35,.8],dir:[-1,-.3]}));
 Overlays.wormhole=(f=>(c,w,h,T)=>{act(c,'dive',w*.70+6*S_(T,1,.3),h*.45+9*S_(T),220,.07*S_(T,1,.1),{t:T,col:COLD,side:[.5,.25,.8],dir:[-1,0]});f(c,w,h);})(Overlays.wormhole);
-over('neutron',(c,w,h,T)=>act(c,'brace',w-112,h-128+7*S_(T),180,.06*S_(T,1,.2),{t:T,col:[.45,.68,1.1],side:[.2,.25,.6],dir:[-1,-.6],pow:1.1}));
-over('supernova',(c,w,h,T)=>act(c,'brace',w-112,h-128+5*S_(T,2),180,.05*S_(T,1,.2),{t:T,col:HOT,dir:[-1,-.4],pow:1.1}));
+over('neutron',(c,w,h,T)=>act(c,'brace',w-112,h-128+7*S_(T),180,.06*S_(T,1,.2),{t:T,col:[.45,.68,1.1],side:[.2,.25,.6],dir:[-1,-.6],pow:1.1,see:mirror(c=>{spot(c,-.2,-.1,.75,'120,190,255',.9);spot(c,-.2,-.1,.3,'255,255,255');})}));
+over('supernova',(c,w,h,T)=>act(c,'brace',w-112,h-128+5*S_(T,2),180,.05*S_(T,1,.2),{t:T,col:HOT,dir:[-1,-.4],pow:1.1,see:mirror(c=>{const k=clamp((T-.12)/.06)*(1-clamp((T-.9)/.1)),big=clamp((T-.15)/.2);spot(c,-.2,-.1,.4+.8*big,'255,150,80',.9*k);spot(c,-.2,-.1,.25+.15*big,'255,240,215',k);})}));
 over('nebula',(c,w,h,T)=>act(c,'wonder',w*.70,h*.45+9*S_(T),210,.05*S_(T,1,.2),{t:T,col:[1,.62,.36],side:[.5,.25,.5],dir:[-.6,-1]}));
 over('asteroids',(c,w,h,T)=>act(c,'dive',372+16*S_(T),150+12*S_(T,1,.3),240,.35+.06*S_(T,1,.1),{t:T,col:HOT,side:[.35,.3,.4],dir:[-.7,-.7]}));
 // in the projects he has work to do: point the way, touch a node, forge a world
 const ease=u=>{u=clamp(u);return u*u*(3-2*u);},drift=(T,arm)=>[arm*S_(T,2),.11*S_(T,1,.1)];
-over('atlas',(c,w,h,T)=>explorer(c,'reach',1100,172+6*S_(T),212,.03*S_(T),{flip:true,bend:drift(T,.14),rim:'255,170,95',from:[-.95,-.2]}));
-over('network',(c,w,h,T)=>{const p=explorer(c,'reach',1100,172+7*S_(T),212,-.04+.04*S_(T,1,.3),{flip:true,bend:drift(T,.18),rim:'143,220,255',from:[-.95,-.2]});
+over('atlas',(c,w,h,T)=>explorer(c,'reach',1100,172+6*S_(T),212,.03*S_(T),{flip:true,bend:drift(T,.14),rim:'255,170,95',from:[-.95,-.2],see:mirror(c=>{c.strokeStyle='rgba(255,178,122,.55)';c.lineWidth=.035;for(const r of[.42,.7]){c.beginPath();c.ellipse(.1,.05,r,r*.38,.15,0,TAU);c.stroke();}spot(c,.1,.05,.42,'255,190,130');for(const[r,k,p,col]of[[.42,2,.2,'143,220,255'],[.7,1,.6,'200,160,255']]){const a=-TAU*(T*k+p);spot(c,.1+r*Math.cos(a),.05+r*.38*Math.sin(a),.16,col);}})}));
+over('network',(c,w,h,T)=>{const p=explorer(c,'reach',1100,172+7*S_(T),212,-.04+.04*S_(T,1,.3),{flip:true,bend:drift(T,.18),rim:'143,220,255',from:[-.95,-.2],see:mirror(c=>{const P=[0,1,2,3,4].map(i=>{const a=TAU*(T+i/5);return[.1+.6*Math.cos(a),.02+.42*Math.sin(i*2.4)];});c.strokeStyle='rgba(143,200,255,.6)';c.lineWidth=.035;c.beginPath();P.forEach(p=>{c.moveTo(.1,.02);c.lineTo(...p);});c.stroke();P.forEach(p=>spot(c,...p,.15,'143,220,255'));spot(c,.1,.02,.32,'255,225,190');})});
  for(let i=0;i<3;i++){const u=fr(T*3+i/3);c.strokeStyle=`rgba(143,220,255,${((1-u)*.8).toFixed(3)})`;c.lineWidth=2;c.beginPath();c.arc(p[0]-4,p[1],6+u*32,0,TAU);c.stroke();}glow(c,p[0]-4,p[1],20,'160,225,255',.8);});
-over('forge',(c,w,h,T)=>{const u=fr(T*6),up=u<.62?ease(u/.62):1-Math.pow((u-.62)/.38,2);explorer(c,'hammer',1070,150,226,.05*up,{bend:[-.32+.85*up],rim:'255,165,90',from:[-.9,-.4]});const X=962,Y=186,v=fr(T*6+.02);
+over('forge',(c,w,h,T)=>{const u=fr(T*6),up=u<.62?ease(u/.62):1-Math.pow((u-.62)/.38,2);explorer(c,'hammer',1070,150,226,.05*up,{bend:[-.32+.85*up],rim:'255,165,90',from:[-.9,-.4],see:mirror(c=>{const n=9,z=.115;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=(i-4)*z,y=(j-4)*z;if(x*x+y*y>.23)continue;const q=rnd(((i+Math.floor(T*n))%n)*3.1+j*7.7);c.fillStyle=q<.5?'rgba(60,140,230,.75)':q<.8?'rgba(255,150,50,.8)':'rgba(255,230,190,.8)';c.fillRect(x-.1-z*.42,y-z*.42,z*.84,z*.84);}const v=fr(T*6+.02);if(v<.3)spot(c,-.62,.1,.5,'255,210,140',1-v/.3);})});const X=962,Y=186,v=fr(T*6+.02);
  if(v<.5){const q=v/.5;glow(c,X,Y,72*(1-q)+8,'255,190,110',1-q);for(let i=0;i<20;i++){const b=rnd(i+3)*TAU,d=q*(30+60*rnd(i+8));glow(c,X+Math.cos(b)*d,Y+Math.sin(b)*d*.8+q*q*30,6,i%2?'255,150,60':'255,220,160',1-q);}}});
 Overlays.tesseract=(c,w,h,T)=>{shade(c,120,720,h,.85);act(c,'dive',w*.70+8*S_(T,1,.2),h*.47+9*S_(T),350,.07*S_(T),{t:T,col:[1,.6,.28],side:[.4,.2,.25],dir:[.8,-.6]});
  text(c,'The tesseract',44,h-98,44,INK,{title:true});text(c,'Every line of code is a message',44,h-59,23,INK);text(c,'to someone further down the timeline.',44,h-29,23,INK);};
