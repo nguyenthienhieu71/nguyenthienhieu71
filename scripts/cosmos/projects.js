@@ -87,3 +87,36 @@ Overlays.music=(c,w,h,T)=>{night(c,w,h,90,31)(T);const cx=w*.42,cy=h*.40,q=.62;g
  let g=c.createRadialGradient(cx-5,cy-5,2,cx,cy,21);g.addColorStop(0,'#ffe2b4');g.addColorStop(.5,'#ff8a3d');g.addColorStop(1,'#d8431e');c.fillStyle=g;c.beginPath();c.arc(cx,cy,20,0,TAU);c.fill();
  const p=explorer(c,'reach',w-74,h*.47+3*S_(T,2),166,0,{flip:true,bend:[.10*S_(T,2),.1*S_(T)],rim:'255,170,110',from:[-.9,-.3]});for(let i=0;i<3;i++){const u=fr(T*4+i/3);c.strokeStyle=`rgba(150,130,255,${(.75*(1-u)).toFixed(2)})`;c.lineWidth=2;c.beginPath();c.arc(p[0],p[1],5+u*26,0,TAU);c.stroke();}
  card('Music of the Worlds','Hear 350 real planetary systems as music.','Listen in browser')(c,w,h);};
+
+/* Forty Seconds of Shade: a star fires, a hat gets in the way, and a planet sits in its shadow */
+const LAND=[[.10,-.42,.34,.22],[.22,.10,.20,.34],[.48,-.18,.24,.20],[.66,.34,.30,.18],[.84,-.30,.22,.30],[.93,.42,.16,.14]];
+const globe=(c,x,y,R,T,sea,land,lit)=>{c.save();c.beginPath();c.arc(x,y,R,0,TAU);c.clip();c.fillStyle=sea;c.fillRect(x-R,y-R,2*R,2*R);c.fillStyle=land;for(const[u,v,a,b]of LAND)for(const k of[-1,0,1]){const q=(fr(u+T)+k)*4-2;if(Math.abs(q)>1.5)continue;c.beginPath();c.ellipse(x+q*R,y+v*R,a*R*Math.sqrt(Math.max(.05,1-q*q*.4)),b*R,.3,0,TAU);c.fill();}
+ const g=c.createRadialGradient(x+lit[0]*R,y+lit[1]*R,R*.1,x+lit[0]*R*.4,y+lit[1]*R*.4,R*1.5);g.addColorStop(0,'rgba(255,255,255,.22)');g.addColorStop(.4,'rgba(6,5,11,.05)');g.addColorStop(1,'rgba(6,5,11,.86)');c.fillStyle=g;c.fillRect(x-R,y-R,2*R,2*R);c.restore();};
+Overlays.shade=(c,w,h,T)=>{night(c,w,h,190,11)(T);const sx=1262,sy=192,hx=962,R=98,beat=.86+.14*S_(T,3);
+ // the light, everywhere but behind the hat
+ c.save();c.beginPath();c.rect(0,0,w,h);c.moveTo(hx,sy-R);c.lineTo(0,sy-R*1.12);c.lineTo(0,sy+R*1.12);c.lineTo(hx,sy+R);c.closePath();c.clip('evenodd');
+ const g=c.createLinearGradient(w,0,430,0);g.addColorStop(0,`rgba(206,232,255,${.78*beat})`);g.addColorStop(.35,`rgba(112,170,240,${.46*beat})`);g.addColorStop(1,'rgba(60,90,190,0)');c.fillStyle=g;c.fillRect(0,0,w,h);
+ c.globalCompositeOperation='lighter';for(let i=0;i<150;i++){const u=fr(rnd(i)+T*(1+i%3)),x=w+140-u*980,a=(i/150-.5)*1.5,y=sy+a*(sx-x+60)*.62,l=60+130*rnd(i+3),k=clamp((x-600)/260);if(y<-20||y>h+20)continue;c.strokeStyle=`rgba(${i%5?'214,236,255':'255,214,170'},${(.10+.38*rnd(i+8))*k})`;c.lineWidth=1+1.8*rnd(i+1);c.beginPath();c.moveTo(x,y);c.lineTo(x-l,y+a*l*.62);c.stroke();}
+ c.restore();
+ globe(c,690,sy,43,T,'#1f5f9e','#4f9a5c',[.5,-.5]);c.strokeStyle='rgba(143,220,255,.5)';c.lineWidth=2;c.beginPath();c.arc(690,sy,44.5,0,TAU);c.stroke();
+ act(c,'wonder',822,sy-4+5*S_(T,1,.2),138,-.10+.03*S_(T),{t:T,col:[.62,.82,1],side:[.35,.4,.7],dir:[.9,-.2],pow:.8});
+ // a palm-leaf hat from the side, its point to the star
+ c.save();c.translate(hx,sy);c.rotate(.018*S_(T,2));glow(c,58,0,150,'255,226,190',.55*beat);
+ const f=c.createLinearGradient(0,-R,0,R);f.addColorStop(0,'#ffe0a4');f.addColorStop(.35,'#d99a4c');f.addColorStop(1,'#6d3c1c');c.fillStyle=f;c.beginPath();c.moveTo(66,0);c.lineTo(0,-R);c.ellipse(0,0,17,R,0,-TAU/4,TAU/4,true);c.closePath();c.fill();
+ c.strokeStyle='rgba(74,36,14,.5)';c.lineWidth=1.3;for(let i=1;i<9;i++){const k=i/9;c.beginPath();c.ellipse(66*(1-k),0,17*k,R*k,0,-TAU/4,TAU/4);c.stroke();}
+ c.strokeStyle='rgba(74,36,14,.28)';for(let i=-7;i<=7;i++){const a=i/7*TAU/4*.97;c.beginPath();c.moveTo(66,0);c.lineTo(17*Math.cos(a),R*Math.sin(a));c.stroke();}
+ c.fillStyle='#24120e';c.beginPath();c.ellipse(0,0,17,R,0,0,TAU);c.fill();c.strokeStyle='#ffb468';c.lineWidth=2.6;c.stroke();
+ c.strokeStyle='rgba(235,245,255,.95)';c.lineWidth=2.4;c.beginPath();c.moveTo(2,-R);c.lineTo(67,0);c.lineTo(2,R);c.stroke();c.restore();
+ glow(c,sx,sy,300,'205,230,255',.95*beat);
+ project('Forty Seconds of Shade','A 3D adventure about bringing the Earth a hat.','A star is about to fire. Nobody can stop light.',['5 chapters','2 endings','Original score'],['Play in browser','Godot','GLSL'])(c,w,h);};
+
+/* Light Delay: two people write, the words cross, and both notes come out the same */
+Overlays.delay=(c,w,h,T)=>{night(c,w,h,200,29)(T);const E=[742,84],M=[1010,190],on=u=>ease(u/.05),gone=1-ease((T-.93)/.06),near=[on(T-.04),on(T-.10)],far=[on(T-.57),on(T-.61)];
+ glow(c,E[0],E[1],104,'90,170,255',.55);globe(c,E[0],E[1],44,T,'#1f5f9e','#4f9a5c',[.6,.5]);
+ glow(c,1150,470,420,'255,140,80',.42);globe(c,1150,470,250,0,'#b5622f','#8a4522',[-.5,-.8]);
+ act(c,'wonder',1112,166+2*S_(T,2),158,.03*S_(T),{t:T,col:[1,.66,.42],side:[.35,.45,.7],dir:[-.7,-.7]});
+ const dx=M[0]-E[0]-120,dy=M[1]-E[1]-22,at=u=>[E[0]+62+dx*u,E[1]+26+dy*u],tilt=Math.atan2(dy,dx);
+ for(const[d,col,off]of[[1,'143,220,255',9],[-1,'255,178,122',-9]])for(let i=0;i<9;i++){const u=(T-.08-i*.02)/.38;if(u<0||u>1)continue;const v=d>0?u:1-u,[x,y]=at(v),k=Math.min(1,u*9,(1-u)*9),nx=-Math.sin(tilt)*(off+(rnd(i+3)-.5)*12),ny=Math.cos(tilt)*(off+(rnd(i+3)-.5)*12),L=26*d;c.lineWidth=2.4;const g=c.createLinearGradient(x+nx,y+ny,x+nx-L*Math.cos(tilt),y+ny-L*Math.sin(tilt));g.addColorStop(0,`rgba(${col},${k})`);g.addColorStop(1,`rgba(${col},0)`);c.strokeStyle=g;c.beginPath();c.moveTo(x+nx,y+ny);c.lineTo(x+nx-L*Math.cos(tilt),y+ny-L*Math.sin(tilt));c.stroke();c.fillStyle=`rgba(255,255,255,${k})`;c.beginPath();c.arc(x+nx,y+ny,2.3,0,TAU);c.fill();}
+ const note=(x,y,name,paper,dark,a,b)=>{c.fillStyle=paper;c.beginPath();c.roundRect(x,y,190,88,7);c.fill();text(c,name,x+13,y+24,15,dark,{title:true});for(const[i,s,k]of[[0,'Dust storm. Stay in.',a],[1,'Cleaning the panels.',b]]){c.globalAlpha=k*gone;c.fillStyle=i?'rgba(255,150,84,.30)':'rgba(70,160,230,.26)';c.fillRect(x+10,y+34+i*24,170*k,20);text(c,s,x+13,y+49+i*24,15.5,dark,{b:600});c.globalAlpha=1;}};
+ note(836,22,'Earth','#e6f1f8','#12283a',near[0],far[1]);note(822,214,'Mars','#fae6d8','#3a1c12',far[0],near[1]);
+ project('Light Delay','A shared notebook that still works on Mars.','Up to 22 light-minutes apart. Nobody waits.',['CRDT','Sync protocol','Fuzzer'],['Open in browser','TypeScript','SQLite'])(c,w,h);};

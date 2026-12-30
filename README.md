@@ -39,6 +39,10 @@
 
 ### Projects in orbit
 
+<a href="https://nguyenthienhieu71.github.io/forty-seconds-of-shade/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cosmos/shade-still.webp" /><img src="assets/cosmos/shade.webp" width="100%" alt="Forty Seconds of Shade: a 3D adventure about bringing the Earth a hat. A star is about to fire, and nobody can stop light. Play in browser. Godot, GLSL." /></picture></a>
+
+<a href="https://nguyenthienhieu71.github.io/light-delay/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cosmos/delay-still.webp" /><img src="assets/cosmos/delay.webp" width="100%" alt="Light Delay: a shared notebook that still works when your colleague is on Mars. CRDT, sync protocol and fuzzer from scratch. Open in browser. TypeScript, SQLite." /></picture></a>
+
 <a href="https://github.com/nguyenthienhieu71/cosmos-atlas"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cosmos/atlas-still.webp" /><img src="assets/cosmos/atlas.webp" width="100%" alt="Cosmos Atlas — interactive solar system explorer. TypeScript." /></picture></a>
 
 <a href="https://github.com/nguyenthienhieu71/repoguide"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cosmos/network-still.webp" /><img src="assets/cosmos/network.webp" width="100%" alt="RepoGuide — codebase exploration and import analysis. TypeScript." /></picture></a>
@@ -56,7 +60,7 @@
   <a href="https://nguyenthienhieu71.github.io/music-of-the-worlds/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cosmos/music-still.webp" /><img src="assets/cosmos/music.webp" width="49%" alt="Music of the Worlds: 350 real planetary systems played as music. Listen in browser." /></picture></a>
 </p>
 
-<p align="center"><sub>Source code: <a href="https://github.com/nguyenthienhieu71/one-swallow">One Swallow</a> · <a href="https://github.com/nguyenthienhieu71/event-horizon">Event Horizon</a> · <a href="https://github.com/nguyenthienhieu71/borrowed-pull">Borrowed Pull</a> · <a href="https://github.com/nguyenthienhieu71/near-light">Near Light</a> · <a href="https://github.com/nguyenthienhieu71/colliding-galaxies">Colliding Galaxies</a> · <a href="https://github.com/nguyenthienhieu71/tonight">Tonight</a> · <a href="https://github.com/nguyenthienhieu71/music-of-the-worlds">Music of the Worlds</a></sub></p>
+<p align="center"><sub>Source code: <a href="https://github.com/nguyenthienhieu71/forty-seconds-of-shade">Forty Seconds of Shade</a> · <a href="https://github.com/nguyenthienhieu71/light-delay">Light Delay</a> · <a href="https://github.com/nguyenthienhieu71/one-swallow">One Swallow</a> · <a href="https://github.com/nguyenthienhieu71/event-horizon">Event Horizon</a> · <a href="https://github.com/nguyenthienhieu71/borrowed-pull">Borrowed Pull</a> · <a href="https://github.com/nguyenthienhieu71/near-light">Near Light</a> · <a href="https://github.com/nguyenthienhieu71/colliding-galaxies">Colliding Galaxies</a> · <a href="https://github.com/nguyenthienhieu71/tonight">Tonight</a> · <a href="https://github.com/nguyenthienhieu71/music-of-the-worlds">Music of the Worlds</a></sub></p>
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cosmos/arcade-still.webp" /><img src="assets/cosmos/arcade.webp" width="100%" alt="Star Run: the astronaut pilots a small ship, collects crystals, blasts asteroids and beats a flying saucer" /></picture>
 

@@ -23,6 +23,8 @@ export const SCENES = {
   atlas: { h: 330, L: 7.2, n: 66, q: 42, still: .3 },
   network: { h: 330, L: 8.2, n: 70, q: 42, still: .3 },
   forge: { h: 330, L: 8.2, n: 70, q: 42, still: .3 },
+  shade: { h: 330, L: 7, n: 60, q: 42, still: .3 },
+  delay: { h: 330, L: 9, n: 72, q: 44, still: .3 },
   swallow: { h: 330, L: 7, n: 60, q: 42, still: .3 },
   skim: { w: 640, h: 400, L: 7, n: 64, q: 40, still: .3 },
   pull: { w: 640, h: 400, L: 7, n: 70, q: 42, still: .5 },
