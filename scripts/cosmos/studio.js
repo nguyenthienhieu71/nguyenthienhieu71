@@ -22,11 +22,12 @@ window.act = (g, pose, x, y, size, turn, { t, col, side = [.25, .4, .75], dir, p
 };
 window.SPRITES = {};
 for (const p of ['reach', 'hammer']) { const i = new Image(); i.src = `sprites/${p}.webp`; await i.decode(); SPRITES[p] = i; }
-const code = await (await fetch('overlays.js')).text(); (0, eval)(code);
+const code = `const L_=${L};` + await (await fetch('overlays.js')).text() + await (await fetch('projects.js')).text(); (0, eval)(code);
 /* ---------- scenes the site already has ---------- */
 const bang = (f) => (f < .16 ? f / .16 * .17 : f < .32 ? .17 + .40 * (f - .16) / .16 : .57 + .30 * clamp((f - .32) / .62));
 const SITE = {
   blackhole: () => ({ i: 0, p: 0, c: [.50, .04], tint: 0 }), wormhole: () => ({ i: 1, p: .12, c: [0, 0], mouth: .06, tint: 1 }),
+  swallow: () => ({ i: 0, p: 0, c: [.86, .14], zoom: 1.05, tint: 0 }), skim: () => ({ i: 0, p: 0, c: [-.60, .08], zoom: 1.9, tint: 0 }),
   neutron: () => ({ i: 2, p: .35, c: [-.12, .08], tint: 1 }), stack: () => ({ i: 2, p: .1, c: [0, .033], zoom: .8, tint: 1 }),
   supernova: (f) => ({ i: 3, p: bang(f), c: [-.16, .08], zoom: .8, tint: 0, once: 1 }), nebula: () => ({ i: 3, p: 1, c: [-.78, .02], zoom: 1, tint: 0 }),
 };
@@ -42,6 +43,7 @@ if (SITE[S]) {
   const { createSpace } = await import('/js/space.js'), s = createSpace(space); s.resize(w, h, w < 900 ? 2 : 1.5);
   while (!s.ready() || !s.warm(SITE[S](0).i)) await new Promise((r) => setTimeout(r, 50));
   paint = (f) => { const l = SITE[S](f); s.draw([{ a: 1, zoom: 1, ...l }], { t: f * L, blend: l.once ? 0 : span(f, .7, 1), m: [0, 0], mass: 0, wave: [0, 0, 99], gulp: 0, focus: l.c, vel: 0, warp: 0, tint: l.tint, seed: [0, 0], age: 0 }); };
+} else if (!GL[S]) { space.remove(); paint = () => {}; // drawn whole in projects.js
 } else {
   space.remove(); const [pal, bloom] = GL[S], v = (a) => `vec3(${a.map((x) => x.toFixed(3))})`, get = async (u) => (await fetch(u)).text();
   const common = await get('common.glsl');

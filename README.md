@@ -45,6 +45,19 @@
 
 <a href="https://github.com/nguyenthienhieu71/gameforge"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cosmos/forge-still.webp" /><img src="assets/cosmos/forge.webp" width="100%" alt="GameForge — a workspace for indie game developers. React and TypeScript." /></picture></a>
 
+<a href="https://nguyenthienhieu71.github.io/one-swallow/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cosmos/swallow-still.webp" /><img src="assets/cosmos/swallow.webp" width="100%" alt="One Swallow: a 3D role-playing game about saving Earth from a black hole. Play in browser. TypeScript, three.js." /></picture></a>
+
+<p align="center">
+  <a href="https://nguyenthienhieu71.github.io/event-horizon/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cosmos/skim-still.webp" /><img src="assets/cosmos/skim.webp" width="49%" alt="Event Horizon: a game about flying close to a black hole. Play in browser." /></picture></a>
+  <a href="https://nguyenthienhieu71.github.io/borrowed-pull/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cosmos/pull-still.webp" /><img src="assets/cosmos/pull.webp" width="49%" alt="Borrowed Pull: a gravity-assist puzzle game. Play in browser." /></picture></a>
+  <a href="https://nguyenthienhieu71.github.io/near-light/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cosmos/nearlight-still.webp" /><img src="assets/cosmos/nearlight.webp" width="49%" alt="Near Light: fly past real stars at close to the speed of light. Open in browser." /></picture></a>
+  <a href="https://nguyenthienhieu71.github.io/colliding-galaxies/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cosmos/collide-still.webp" /><img src="assets/cosmos/collide.webp" width="49%" alt="Colliding Galaxies: crash two galaxies, then run time backwards. Open in browser." /></picture></a>
+  <a href="https://nguyenthienhieu71.github.io/tonight/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cosmos/tonight-still.webp" /><img src="assets/cosmos/tonight.webp" width="49%" alt="Tonight: what to see in the sky, when, and where to look. Open in browser." /></picture></a>
+  <a href="https://nguyenthienhieu71.github.io/music-of-the-worlds/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cosmos/music-still.webp" /><img src="assets/cosmos/music.webp" width="49%" alt="Music of the Worlds: 350 real planetary systems played as music. Listen in browser." /></picture></a>
+</p>
+
+<p align="center"><sub>Source code: <a href="https://github.com/nguyenthienhieu71/one-swallow">One Swallow</a> · <a href="https://github.com/nguyenthienhieu71/event-horizon">Event Horizon</a> · <a href="https://github.com/nguyenthienhieu71/borrowed-pull">Borrowed Pull</a> · <a href="https://github.com/nguyenthienhieu71/near-light">Near Light</a> · <a href="https://github.com/nguyenthienhieu71/colliding-galaxies">Colliding Galaxies</a> · <a href="https://github.com/nguyenthienhieu71/tonight">Tonight</a> · <a href="https://github.com/nguyenthienhieu71/music-of-the-worlds">Music of the Worlds</a></sub></p>
+
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cosmos/arcade-still.webp" /><img src="assets/cosmos/arcade.webp" width="100%" alt="Star Run: the astronaut pilots a small ship, collects crystals, blasts asteroids and beats a flying saucer" /></picture>
 
 <img src="assets/divider.svg" width="100%" alt="" />
